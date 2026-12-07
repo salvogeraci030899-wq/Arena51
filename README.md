@@ -23,7 +23,7 @@ Tutto in un solo file: `index.html` (three.js r160 da CDN). I modelli sono in `a
 
 ## Arena
 
-Tre piani: piano terra (piattaforme, pilastri, pozze di acido), balconata a 5 m con due ponti, torri d'angolo a 9,5 m. Scale ai lati, pedane verdi per salire.
+Tre piani: piano terra (piattaforme, pilastri), balconata a 5 m con due ponti, torri d'angolo a 9,5 m. Scale ai lati, pedane verdi per salire.
 
 ## Nemici
 

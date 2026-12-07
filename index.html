@@ -304,7 +304,7 @@ for(const sz of[-1,1]){deck(0,sz*9,50,3,L2);addBox(0,L2,sz*9-1.55,50,.08,.08,M.t
  for(const x of[-17,0,17])addBox(x,0,sz*9,.5,L2-.4,.5,M.dark);}
 for(const sx of[-1,1])for(const sz of[-1,1]){addBox(sx*27.5,L2,sz*27.5,5,L3-L2-.4,5,M.wall);deck(sx*26.5,sz*26.5,7,7,L3);addBox(sx*26.5,L3,sz*(26.5-3.55),7,.08,.08,M.trim2,false);addBox(sx*(26.5-3.55),L3,sz*26.5,.08,.08,7,M.trim2,false);}
 for(const sx of[-1,1]){const n=12;for(let i=0;i<n;i++){const h=(i+1)*(L2/n);addBox(sx*(15.5+i*.8+.4),0,13,.8,h,3,M.wall);}addBox(sx*25.05,0,13,.1,L2,3,M.trim3,false);}
-const lavaPools=[{x:-21,z:0,w:5,d:14},{x:21,z:0,w:5,d:14}];
+const lavaPools=[];
 for(const p of lavaPools){const g=new THREE.PlaneGeometry(p.w,p.d);g.attributes.uv.array.forEach((v,i,a)=>a[i]=v*2);const l=new THREE.Mesh(g,M.lava);l.rotation.x=-Math.PI/2;l.position.set(p.x,.03,p.z);scene.add(l);
  for(const s of[-1,1]){addBox(p.x+s*(p.w/2+.15),0,p.z,.3,.25,p.d+.6,M.dark,false);addBox(p.x,0,p.z+s*(p.d/2+.15),p.w+.6,.25,.3,M.dark,false);}
  const pl=new THREE.PointLight(0x30ff90,30,20,1.6);pl.position.set(p.x,1.5,p.z);scene.add(pl);}
