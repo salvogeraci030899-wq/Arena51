@@ -145,6 +145,7 @@ setTimeout(function(){if(!window.__ready)window.__err('Il motore 3D non si è ca
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px;opacity:.85;margin-bottom:14px}
 .keys b{display:block;color:var(--am);font-size:12px;letter-spacing:.06em;margin-bottom:2px}
 .go:disabled{opacity:.6}
+.go.back{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
 .go{pointer-events:auto;font:700 18px Oswald,sans-serif;letter-spacing:.1em;color:#fff;background:var(--lava);border:0;border-radius:6px;padding:12px 28px;min-height:48px;box-shadow:0 0 24px rgba(255,47,208,.5)}
 .go:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -171,14 +172,15 @@ setTimeout(function(){if(!window.__ready)window.__err('Il motore 3D non si è ca
     </div>
     <div class="row">
       <button class="go" id="play" disabled>CARICAMENTO 0%</button>
+      <button class="go back hidden" data-back>TORNA AL RAVE</button>
       <label><input type="checkbox" id="music" checked> Musica</label>
       <label><input type="checkbox" id="hq" checked> Grafica alta ed effetti</label>
       <label><input type="checkbox" id="drunk" checked> Effetto ubriaco</label>
     </div>
   </div>
 </div>
-<div class="ov hidden" id="pause"><div class="card"><h1>PAUSA</h1><p class="stats" id="pstats"></p><div class="row"><button class="go" id="resume">RIPRENDI</button></div></div></div>
-<div class="ov hidden" id="over"><div class="card"><h1>SEI CADUTO</h1><p class="stats" id="ostats"></p><div class="row"><button class="go" id="again">RIPROVA</button></div></div></div>
+<div class="ov hidden" id="pause"><div class="card"><h1>PAUSA</h1><p class="stats" id="pstats"></p><div class="row"><button class="go" id="resume">RIPRENDI</button><button class="go back hidden" data-back>TORNA AL RAVE</button></div></div></div>
+<div class="ov hidden" id="over"><div class="card"><h1>SEI CADUTO</h1><p class="stats" id="ostats"></p><div class="row"><button class="go" id="again">RIPROVA</button><button class="go back hidden" data-back>TORNA AL RAVE</button></div></div></div>
 <div class="rot">Ruota il telefono in orizzontale</div>
 <div id="err"></div>
 
@@ -850,6 +852,9 @@ function stats(){return'Ondata '+(wave+1)+' · '+P.kills+' alieni abbattuti · '
 function pauseGame(){if(!playing)return;paused=true;$('pstats').textContent=stats();$('pause').classList.remove('hidden');inp.fire=false;if(document.pointerLockElement)document.exitPointerLock();}
 function gameOver(){playing=false;inp.fire=false;$('ostats').textContent=stats();setTimeout(()=>$('over').classList.remove('hidden'),700);$('bPause').classList.add('hidden');if(document.pointerLockElement)document.exitPointerLock();}
 $('play').addEventListener('click',()=>{reset();begin();});
+const EMBED=new URLSearchParams(location.search).has('embed');
+if(EMBED){document.querySelectorAll('[data-back]').forEach(b=>{b.classList.remove('hidden');b.addEventListener('click',()=>{playing=false;paused=true;try{if(AC)AC.suspend();}catch(_){}if(document.pointerLockElement)document.exitPointerLock();try{parent.postMessage({a51:'exit'},'*');}catch(_){}});});
+ const sub=document.querySelector('#start .sub');if(sub)sub.textContent="Il DJ ha aperto l'arena: la festa è diventata un'invasione. Sopravvivi alle ondate, poi torna a ballare.";}
 $('again').addEventListener('click',()=>{reset();begin();});
 $('resume').addEventListener('click',()=>{begin();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pauseGame();});

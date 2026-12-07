@@ -21,6 +21,10 @@ Tutto in un solo file: `index.html` (three.js r160 da CDN). I modelli sono in `a
 | Motosega / fiamma | SEGA / FIAMMA | X / LB | E / Q |
 | Arma | ARMA o 1-4 | Y, RB, croce | 1-4, rotella |
 
+## Dentro A51-MP
+
+In [A51 - Music Player](https://github.com/salvogeraci030899-wq/area51), nella location **Base 51**, avvicinati alla pedana del DJ e tocca **Gioca ad Arena 51**: il gioco si apre a tutto schermo (`?embed=1`), la musica del rave si mette in pausa e **Torna al rave** (schermata iniziale, pausa o fine partita) ti riporta in pista.
+
 ## Arena
 
 Tre piani: piano terra (piattaforme, pilastri), balconata a 5 m con due ponti, torri d'angolo a 9,5 m. Scale ai lati, pedane verdi per salire.
