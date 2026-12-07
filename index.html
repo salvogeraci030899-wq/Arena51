@@ -500,7 +500,7 @@ function musicTick(){if(!AC||!musicOn)return;const sp=60/128/4;while(nextBeat<AC
  if(bar%4>=2&&i%2===0){const n=57+LEAD[(i/2+bar)%8];synth('square',440*Math.pow(2,(n-69)/12),sp*1.6,.06,2400+1600*Math.sin(step*.13),t,musicGain,10);}
  nextBeat+=sp;step++;}
  while(kickT.length>1&&kickT[1]<=AC.currentTime)kickT.shift();}
-function beatEnv(){if(AC&&musicOn&&kickT.length&&kickT[0]<=AC.currentTime)return Math.exp(-(AC.currentTime-kickT[0])*7);const ph=(performance.now()/1000*128/60)%1;return Math.exp(-ph*7);}
+function beatEnv(){if(EXT.t&&performance.now()-EXT.seen<2000)return EXT.on?Math.exp(-(performance.now()-EXT.t)/1000*7):.15;if(AC&&musicOn&&kickT.length&&kickT[0]<=AC.currentTime)return Math.exp(-(AC.currentTime-kickT[0])*7);const ph=(performance.now()/1000*128/60)%1;return Math.exp(-ph*7);}
 
 /* ---------- INPUT ---------- */
 const inp={mx:0,mz:0,lx:0,ly:0,fire:false,press:new Set(),mode:'touch'};
@@ -853,6 +853,13 @@ function pauseGame(){if(!playing)return;paused=true;$('pstats').textContent=stat
 function gameOver(){playing=false;inp.fire=false;$('ostats').textContent=stats();setTimeout(()=>$('over').classList.remove('hidden'),700);$('bPause').classList.add('hidden');if(document.pointerLockElement)document.exitPointerLock();}
 $('play').addEventListener('click',()=>{reset();begin();});
 const EMBED=new URLSearchParams(location.search).has('embed');
+/* dentro A51 la musica è quella del player: il gioco non suona la sua, riceve il battito per luci e rave e si mette in pausa quando giri il telefono */
+const EXT={t:0,seen:0,on:false,pb:0};
+if(EMBED){musicOn=false;const mc=$('music');if(mc){mc.checked=false;const l=mc.closest('label');if(l)l.style.display='none';}
+ addEventListener('message',e=>{const d=e.data;if(!d||e.source!==parent)return;
+  if(d.a51==='beat'){const n=performance.now();EXT.seen=n;EXT.on=!!d.on;if(d.b>.95&&EXT.pb<=.95)EXT.t=n;EXT.pb=d.b;if(!EXT.t)EXT.t=n;}
+  else if(d.a51==='pause'){if(playing&&!paused)pauseGame();}
+  else if(d.a51==='resume'){if(playing&&paused)begin();}});}
 if(EMBED){document.querySelectorAll('[data-back]').forEach(b=>{b.classList.remove('hidden');b.addEventListener('click',()=>{playing=false;paused=true;try{if(AC)AC.suspend();}catch(_){}if(document.pointerLockElement)document.exitPointerLock();try{parent.postMessage({a51:'exit'},'*');}catch(_){}});});
  const sub=document.querySelector('#start .sub');if(sub)sub.textContent="Il DJ ha aperto l'arena: la festa è diventata un'invasione. Sopravvivi alle ondate, poi torna a ballare.";}
 $('again').addEventListener('click',()=>{reset();begin();});
