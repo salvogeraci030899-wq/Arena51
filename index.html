@@ -391,6 +391,20 @@ Promise.all([load('alien'),load('ufo')]).then(([al,uf])=>{
  assetsReady=true;const b=$('play');b.disabled=false;b.textContent=al?"ENTRA NELL'ARENA":"ENTRA (modelli non caricati)";});
 load('linearray').then(g=>{if(!g)return;for(const[x,z,r]of[[-15,-29.2,0],[15,-29.2,0],[-15,29.2,Math.PI],[15,29.2,Math.PI],[-29.2,-12,Math.PI/2],[29.2,12,-Math.PI/2]]){const o=fit(g.scene.clone(true),{h:7});o.position.set(x,6,z);o.rotation.y=r;scene.add(shadowy(o,false));}});
 load('beam').then(g=>{if(!g)return;for(const c of search){const o=fit(g.scene.clone(true),{h:.9});o.position.set(c.position.x,10.2,c.position.z);scene.add(o);}});
+/* armi vere (Quaternius Ultimate Gun Pack, CC0) */
+const WURL={shotgun:'/_blob/b079c644f8dc2c598e477578bd2e32e6',doppietta:'/_blob/636a7c9d7586020106ed3741317e5e51',plasma:'/_blob/77c96ee84942f51c9da11c1b2a2dbd50',razzi:'/_blob/a3147ea6f4178c1deaeee5e406eaf636'};
+function loadW(k){return new Promise(res=>gl.load('assets/weapons/'+k+'.glb',g=>res(g),undefined,()=>gl.load(WURL[k],g=>res(g),undefined,()=>res(null))));}
+function mountGun(i,obj,k){const G=guns[i];
+ obj.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=o.material.clone();const m=o.material;const c=m.color;if(c.r>c.b*1.35&&c.r>.08){m.roughness=.7;m.metalness=.05;}else{m.roughness=.36;m.metalness=.85;}m.envMapIntensity=1.6;}});
+ obj.rotation.y=Math.PI/2;const w=new THREE.Group();w.add(obj);w.updateMatrixWorld(true);
+ let b=new THREE.Box3().setFromObject(obj);const sz=b.getSize(V3());const len={shotgun:1.1,doppietta:1.1,plasma:.95,razzi:1.0}[k];obj.scale.multiplyScalar(len/sz.z);w.updateMatrixWorld(true);
+ b=new THREE.Box3().setFromObject(obj);const c=b.getCenter(V3());obj.position.x-=c.x;obj.position.y-=b.max.y-.1;obj.position.z-=b.max.z-.36;w.updateMatrixWorld(true);
+ b=new THREE.Box3().setFromObject(obj);const L=b.max.z-b.min.z,top=b.max.y,H=b.max.y-b.min.y;
+ for(const ch of [...G.children])ch.visible=false;w.rotation.set(.05,.2,.32);w.position.set(-.04,.06,0);G.add(w);G.muzzle.set(0,top-H*.2,b.min.z);
+ if(k==='plasma'){for(let j=0;j<3;j++)w.add(part(new THREE.TorusGeometry(H*.22,.007,6,18),accent(0x40d8ff,4.5),0,top-H*.3,b.min.z+L*(.16+j*.07)));w.add(part(new THREE.BoxGeometry(.012,.012,L*.55),accent(0x40d8ff,3),0,top+.004,b.min.z+L*.55));}
+ if(k==='razzi'){const ty=top+.045,tz=b.min.z+L*.42;w.add(part(cyl(.05,L*.75,18),M.gunDark,0,ty,tz,RX));w.add(part(new THREE.TorusGeometry(.052,.01,8,20),accent(0xff8a2a,3.5),0,ty,tz-L*.4));w.add(part(new THREE.BoxGeometry(.03,.05,.12),M.gun,0,ty-.07,tz));G.muzzle.set(0,ty,tz-L*.4-.02);}
+ if(k==='doppietta'||k==='shotgun')w.add(part(new THREE.BoxGeometry(.008,.008,L*.3),accent(k==='shotgun'?0xff5a1a:0x46ff6a,3),0,top+.002,b.min.z+L*.35));}
+['shotgun','doppietta','plasma','razzi'].forEach((k,i)=>loadW(k).then(g=>{if(g)mountGun(i,g.scene,k);}));
 setTimeout(()=>{if(!assetsReady){assetsReady=true;$('play').disabled=false;$('play').textContent="ENTRA NELL'ARENA";}},30000);
 
 /* nebbia bassa (ghiaccio secco) */
@@ -446,7 +460,7 @@ function updateGibs(dt){for(let i=gibs.length-1;i>=0;i--){const g=gibs[i];g.t-=d
 
 /* lights pool */
 const boomLight=new THREE.PointLight(0xff8a3a,0,18,1.5);scene.add(boomLight);
-const muzzleLight=new THREE.PointLight(0xffb070,0,14,1.5);camera.add(muzzleLight);const gunFill=new THREE.PointLight(0xaabbff,6,3,1.2);camera.add(gunFill);gunFill.position.set(.1,.25,-.1);muzzleLight.position.set(.3,-.15,-1.2);
+const muzzleLight=new THREE.PointLight(0xffb070,0,14,1.5);camera.add(muzzleLight);const gunFill=new THREE.PointLight(0xaabbff,10,3,1.2);camera.add(gunFill);gunFill.position.set(.1,.25,-.1);muzzleLight.position.set(.3,-.15,-1.2);
 
 /* ---------- AUDIO ---------- */
 let AC=null,master=null,musicGain=null,noiseBuf=null,musicOn=true,nextBeat=0,step=0;
@@ -843,7 +857,7 @@ addEventListener('gamepadconnected',()=>{inp.mode='pad';$('touch').classList.add
 reset();
 try{if(localStorage.getItem('a51lowq')==='1'){$('hq').checked=false;localStorage.removeItem('a51lowq');}}catch(_){}
 camera.position.set(0,EYE,24);
-window.__g={step:(n,fw)=>{for(let i=0;i<n;i++){if(fw)keys.add('KeyW');else keys.delete('KeyW');update(1/30);musicTick();BEAT=beatEnv();updateRave(i/30+performance.now()/1000,1/30);}keys.delete('KeyW');return JSON.stringify({p:P.pos,e:enemies.length,hp:P.hp,cam:camera.position,fov:camera.fov})},spawn:(k,x,z)=>{const e=new Enemy(k,V3(x,0,z));e.state='chase';e.g.position.y=e.T.fly?4:0;enemies.push(e);if(e.spawnBeam){scene.remove(e.spawnBeam);e.spawnBeam=null;}return e.glb},scene,camera,renderer,composer,P,trails,grade,bloom,M,setReflections,enemies,get wave(){return wave},get queue(){return queue},get inWave(){return inWave},get waveT(){return waveT},get playing(){return playing},get paused(){return paused},key,hunt};
+window.__g={sw:i=>switchWeapon(i),step:(n,fw)=>{for(let i=0;i<n;i++){if(fw)keys.add('KeyW');else keys.delete('KeyW');update(1/30);musicTick();BEAT=beatEnv();updateRave(i/30+performance.now()/1000,1/30);}keys.delete('KeyW');return JSON.stringify({p:P.pos,e:enemies.length,hp:P.hp,cam:camera.position,fov:camera.fov})},spawn:(k,x,z)=>{const e=new Enemy(k,V3(x,0,z));e.state='chase';e.g.position.y=e.T.fly?4:0;enemies.push(e);if(e.spawnBeam){scene.remove(e.spawnBeam);e.spawnBeam=null;}return e.glb},scene,camera,renderer,composer,P,trails,grade,bloom,M,setReflections,enemies,get wave(){return wave},get queue(){return queue},get inWave(){return inWave},get waveT(){return waveT},get playing(){return playing},get paused(){return paused},key,hunt};
 window.__ready=true;
 requestAnimationFrame(frame);
 }

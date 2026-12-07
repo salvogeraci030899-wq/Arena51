@@ -44,4 +44,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / root. Il gioc
 
 ## Modelli
 
+Armi: *Ultimate Gun Pack* di Quaternius (CC0), versioni .glb dal repository [series-ai/jam-ready-assets](https://github.com/series-ai/jam-ready-assets): `Shotgun_ShortStock` (fucile), `Shotgun_SawedOff` (doppietta), `Bullpup_2` (plasma), `Bullpup_3` (razzi), in `assets/weapons/`. Le parti luminose sono aggiunte dal gioco.
+
+
 Da A51: `alien.glb` (con camminata), `ufo.glb`, `linearray.glb`, `beam.glb`, `sky.jpg`. Animazioni Mixamo aggiuntive (corsa, attacco, colpito, morte) sullo stesso scheletro migliorerebbero molto il combattimento.
