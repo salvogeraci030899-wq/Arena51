@@ -40,7 +40,7 @@ Nella schermata iniziale: **Musica**, **Grafica alta ed effetti** (riflessi, sci
 
 ## Pubblicare con GitHub Pages
 
-Settings → Pages → Source: *Deploy from a branch* → `main` / root. Il gioco sarà su `https://salvogeraci030899-wq.github.io/arena51/`.
+Settings → Pages → Source: *Deploy from a branch* → `main` / root. Il gioco sarà su `https://salvogeraci030899-wq.github.io/Arena51/`.
 
 ## Modelli
 
