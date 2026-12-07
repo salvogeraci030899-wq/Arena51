@@ -47,4 +47,12 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / root. Il gioc
 Armi: *Ultimate Gun Pack* di Quaternius (CC0), versioni .glb dal repository [series-ai/jam-ready-assets](https://github.com/series-ai/jam-ready-assets): `Shotgun_ShortStock` (fucile), `Shotgun_SawedOff` (doppietta), `Bullpup_2` (plasma), `Bullpup_3` (razzi), in `assets/weapons/`. Le parti luminose sono aggiunte dal gioco.
 
 
-Da A51: `alien.glb` (con camminata), `ufo.glb`, `linearray.glb`, `beam.glb`, `sky.jpg`. Animazioni Mixamo aggiuntive (corsa, attacco, colpito, morte) sullo stesso scheletro migliorerebbero molto il combattimento.
+Da A51, tutti da Sketchfab con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (texture ridotte):
+
+| Modello | Autore | File |
+|---|---|---|
+| [Alien Walk](https://sketchfab.com/3d-models/alien-walk-f339a62af93d406caa64aad1c7851838) | ShaxerTakkuY | `assets/alien.glb` |
+| [UFO](https://sketchfab.com/3d-models/ufo-75655f43c4fc4c56ab60746caf7119fe) | sebslom | `assets/ufo.glb` |
+| [Line Array](https://sketchfab.com/3d-models/line-array-cc558455c6d141ccb69c23222af46c8a) | Wilmer Jose Saumeth Suarez | `assets/linearray.glb` |
+| [Moving Head Beam (low Poly)](https://sketchfab.com/3d-models/moving-head-beam-low-poly-51c5372660b44a508cb8a273203da0d9) | Lord Henry | `assets/beam.glb` |
+| Billions stars Skybox HDRI panorama | Aliaksandr.melas | `assets/sky.jpg` |
